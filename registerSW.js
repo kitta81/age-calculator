@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/age-calculator/sw.js', { scope: '/age-calculator/' })})}
