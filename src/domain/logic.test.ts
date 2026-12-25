@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest';
+import { calcAge, formatNumber, formatResultText, parseDate } from './logic';
+
+describe('parseDate', () => {
+  it('実在する日付を解析する', () => {
+    expect(parseDate('2000-02-29')).toEqual({ y: 2000, m: 2, d: 29 });
+    expect(parseDate(' 2026-12-26 ')).toEqual({ y: 2026, m: 12, d: 26 });
+  });
+
+  it('実在しない日付・形式違いは null', () => {
+    expect(parseDate('2023-02-29')).toBeNull();
+    expect(parseDate('2026-13-01')).toBeNull();
+    expect(parseDate('2026-00-10')).toBeNull();
+    expect(parseDate('2026-04-31')).toBeNull();
+    expect(parseDate('2026/12/26')).toBeNull();
+    expect(parseDate('')).toBeNull();
+  });
+});
+
+describe('calcAge', () => {
+  it('誕生日当日に満年齢になり、次の誕生日は当日で0日後', () => {
+    expect(calcAge('2000-01-01', '2026-01-01')).toEqual({
+      years: 26,
+      months: 0,
+      days: 0,
+      totalDays: 9497,
+      totalWeeks: 1356,
+      nextBirthday: '2026-01-01',
+      daysUntilNextBirthday: 0,
+    });
+  });
+
+  it('誕生日前は前年の年齢で、月・日を数える', () => {
+    const result = calcAge('2000-06-15', '2026-12-26');
+    expect(result?.years).toBe(26);
+    expect(result?.months).toBe(6);
+    expect(result?.days).toBe(11);
+    expect(result?.nextBirthday).toBe('2027-06-15');
+    expect(result?.daysUntilNextBirthday).toBe(171);
+  });
+
+  it('生まれた当日は0歳0か月0日・経過0日', () => {
+    const result = calcAge('2026-12-26', '2026-12-26');
+    expect(result).toMatchObject({ years: 0, months: 0, days: 0, totalDays: 0, totalWeeks: 0 });
+  });
+
+  it('うるう日生まれは平年の3月1日に歳を取る', () => {
+    expect(calcAge('2000-02-29', '2023-02-28')).toMatchObject({
+      years: 22,
+      nextBirthday: '2023-03-01',
+      daysUntilNextBirthday: 1,
+    });
+    expect(calcAge('2000-02-29', '2023-03-01')).toMatchObject({
+      years: 23,
+      months: 0,
+      days: 0,
+      nextBirthday: '2023-03-01',
+      daysUntilNextBirthday: 0,
+    });
+    expect(calcAge('2000-02-29', '2024-02-29')).toMatchObject({ years: 24, months: 0, days: 0 });
+  });
+
+  it('月末生まれの月数計算は月末に丸める', () => {
+    expect(calcAge('2026-01-31', '2026-02-28')).toMatchObject({
+      years: 0,
+      months: 1,
+      days: 0,
+    });
+    expect(calcAge('2026-01-31', '2026-03-30')).toMatchObject({
+      years: 0,
+      months: 1,
+      days: 30,
+    });
+  });
+
+  it('不正な日付・基準日が生年月日より前なら null', () => {
+    expect(calcAge('2023-02-29', '2026-01-01')).toBeNull();
+    expect(calcAge('2000-01-01', 'not-a-date')).toBeNull();
+    expect(calcAge('2000-01-02', '2000-01-01')).toBeNull();
+    expect(calcAge('', '2026-01-01')).toBeNull();
+  });
+});
+
+describe('formatNumber / formatResultText', () => {
+  it('表示形式に整える', () => {
+    expect(formatNumber(9497)).toBe('9,497');
+    expect(formatNumber(0)).toBe('0');
+    expect(
+      formatResultText([
+        { label: '年齢', value: '26歳0か月0日' },
+        { label: '経過日数', value: '9,497日' },
+      ]),
+    ).toBe('年齢: 26歳0か月0日\n経過日数: 9,497日');
+    expect(formatResultText([])).toBe('');
+  });
+});
