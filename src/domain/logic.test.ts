@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcAge, formatNumber, formatResultText, parseDate } from './logic';
+import { birthWeekday, calcAge, formatNumber, formatResultText, parseDate } from './logic';
 
 describe('parseDate', () => {
   it('実在する日付を解析する', () => {
@@ -92,5 +92,18 @@ describe('formatNumber / formatResultText', () => {
       ]),
     ).toBe('年齢: 26歳0か月0日\n経過日数: 9,497日');
     expect(formatResultText([])).toBe('');
+  });
+});
+
+describe('birthWeekday', () => {
+  it('生年月日の曜日を日本語で返す', () => {
+    expect(birthWeekday('2000-01-01')).toBe('土曜日');
+    expect(birthWeekday('2026-12-28')).toBe('月曜日');
+    expect(birthWeekday('2024-02-29')).toBe('木曜日');
+    expect(birthWeekday('0050-01-01')).toBe('土曜日');
+  });
+  it('不正な日付は null', () => {
+    expect(birthWeekday('2023-02-29')).toBeNull();
+    expect(birthWeekday('')).toBeNull();
   });
 });
