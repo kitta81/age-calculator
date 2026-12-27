@@ -116,6 +116,15 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
   };
 }
 
+const WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
+
+/** 生年月日の曜日（日本語）。不正な日付なら null。UTC 暦日で判定する。 */
+export function birthWeekday(birthDate: string): string | null {
+  const birth = parseDate(birthDate);
+  if (!birth) return null;
+  return WEEKDAYS[new Date(toUtcMs(birth)).getUTCDay()];
+}
+
 /** 数値を3桁区切りにする。 */
 export function formatNumber(value: number): string {
   return value.toLocaleString('ja-JP');
