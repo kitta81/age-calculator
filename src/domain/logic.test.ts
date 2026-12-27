@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { birthWeekday, calcAge, formatNumber, formatResultText, parseDate } from './logic';
+import { birthWeekday, calcAge, chineseZodiac, formatNumber, formatResultText, parseDate } from './logic';
 
 describe('parseDate', () => {
   it('実在する日付を解析する', () => {
@@ -105,5 +105,18 @@ describe('birthWeekday', () => {
   it('不正な日付は null', () => {
     expect(birthWeekday('2023-02-29')).toBeNull();
     expect(birthWeekday('')).toBeNull();
+  });
+});
+
+describe('chineseZodiac', () => {
+  it('生年から干支を返す', () => {
+    expect(chineseZodiac('2000-06-15')).toBe('辰年');
+    expect(chineseZodiac('2024-01-01')).toBe('辰年');
+    expect(chineseZodiac('2026-12-28')).toBe('午年');
+    expect(chineseZodiac('1996-02-29')).toBe('子年');
+  });
+  it('不正な日付は null', () => {
+    expect(chineseZodiac('2023-02-29')).toBeNull();
+    expect(chineseZodiac('')).toBeNull();
   });
 });

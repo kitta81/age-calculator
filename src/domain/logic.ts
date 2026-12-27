@@ -128,6 +128,20 @@ export function birthWeekday(birthDate: string): string | null {
   return WEEKDAYS[date.getUTCDay()];
 }
 
+const ZODIAC = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+/**
+ * 生年の干支（例: 辰年）。不正な日付なら null。
+ * 年単位の判定で、立春・旧正月の境界は扱わない（spec.md 参照）。
+ * 基準: 2024年が辰年。子年は西暦を12で割った余りが4の年。
+ */
+export function chineseZodiac(birthDate: string): string | null {
+  const birth = parseDate(birthDate);
+  if (!birth) return null;
+  const index = (birth.y + 8) % 12;
+  return `${ZODIAC[index]}年`;
+}
+
 /** 数値を3桁区切りにする。 */
 export function formatNumber(value: number): string {
   return value.toLocaleString('ja-JP');

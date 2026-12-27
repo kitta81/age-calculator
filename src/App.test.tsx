@@ -26,6 +26,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('あと171日');
     expect(result).toHaveTextContent('生年月日の曜日');
     expect(result).toHaveTextContent('木曜日');
+    expect(result).toHaveTextContent('干支');
+    expect(result).toHaveTextContent('辰年');
   });
 
   it('入力を変えると結果が更新され、入力が保存される', async () => {
