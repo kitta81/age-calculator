@@ -122,7 +122,10 @@ const WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日
 export function birthWeekday(birthDate: string): string | null {
   const birth = parseDate(birthDate);
   if (!birth) return null;
-  return WEEKDAYS[new Date(toUtcMs(birth)).getUTCDay()];
+  const date = new Date(0);
+  date.setUTCFullYear(birth.y, birth.m - 1, birth.d);
+  date.setUTCHours(0, 0, 0, 0);
+  return WEEKDAYS[date.getUTCDay()];
 }
 
 /** 数値を3桁区切りにする。 */

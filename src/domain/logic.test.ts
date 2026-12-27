@@ -100,6 +100,7 @@ describe('birthWeekday', () => {
     expect(birthWeekday('2000-01-01')).toBe('土曜日');
     expect(birthWeekday('2026-12-28')).toBe('月曜日');
     expect(birthWeekday('2024-02-29')).toBe('木曜日');
+    expect(birthWeekday('0050-01-01')).toBe('土曜日');
   });
   it('不正な日付は null', () => {
     expect(birthWeekday('2023-02-29')).toBeNull();
