@@ -138,7 +138,7 @@ const ZODIAC = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '
 export function chineseZodiac(birthDate: string): string | null {
   const birth = parseDate(birthDate);
   if (!birth) return null;
-  const index = (((birth.y - 4) % 12) + 12) % 12;
+  const index = (birth.y + 8) % 12;
   return `${ZODIAC[index]}年`;
 }
 
