@@ -34,6 +34,7 @@ describe('calcAge', () => {
       days: 0,
       totalDays: 9497,
       totalWeeks: 1356,
+      totalMonths: 312,
       nextBirthday: '2026-01-01',
       daysUntilNextBirthday: 0,
     });
@@ -44,13 +45,21 @@ describe('calcAge', () => {
     expect(result?.years).toBe(26);
     expect(result?.months).toBe(6);
     expect(result?.days).toBe(11);
+    expect(result?.totalMonths).toBe(318);
     expect(result?.nextBirthday).toBe('2027-06-15');
     expect(result?.daysUntilNextBirthday).toBe(171);
   });
 
   it('生まれた当日は0歳0か月0日・経過0日', () => {
     const result = calcAge('2026-12-26', '2026-12-26');
-    expect(result).toMatchObject({ years: 0, months: 0, days: 0, totalDays: 0, totalWeeks: 0 });
+    expect(result).toMatchObject({
+      years: 0,
+      months: 0,
+      days: 0,
+      totalDays: 0,
+      totalWeeks: 0,
+      totalMonths: 0,
+    });
   });
 
   it('うるう日生まれは平年の3月1日に歳を取る', () => {
