@@ -119,6 +119,23 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
   };
 }
 
+/**
+ * 生後10,000日目の日付（YYYY-MM-DD）。不正な日付なら null。
+ * 生まれた当日を経過0日とする定義に合わせ、生年月日に10,000日を加える。
+ */
+export function tenThousandDaysDate(birthDate: string): string | null {
+  const birth = parseDate(birthDate);
+  if (!birth) return null;
+  const base = new Date(0);
+  base.setUTCFullYear(birth.y, birth.m - 1, birth.d);
+  base.setUTCHours(0, 0, 0, 0);
+  const date = new Date(base.getTime() + 10_000 * 86_400_000);
+  const y = String(date.getUTCFullYear()).padStart(4, '0');
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 const WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
 
 /** 日付の曜日（日本語）。不正な日付なら null。UTC 暦日で判定する。 */
