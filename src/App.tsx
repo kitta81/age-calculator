@@ -134,6 +134,14 @@ export default function App() {
                     value: result ? (tenThousandDaysDate(inputs.birthDate) ?? '—') : '—',
                   },
                   {
+                    label: '次の節目',
+                    value: result ? `生後${formatNumber(result.nextMilestoneDays)}日目` : '—',
+                  },
+                  {
+                    label: '次の節目まで',
+                    value: result ? `あと${formatNumber(result.daysUntilNextMilestone)}日` : '—',
+                  },
+                  {
                     label: '次の誕生日まで',
                     value: result ? `あと${formatNumber(result.daysUntilNextBirthday)}日` : '—',
                   },

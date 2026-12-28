@@ -13,7 +13,7 @@
 
 - `src/main.tsx` / `src/App.tsx`: エントリポイントと画面全体
 - `src/domain/types.ts`: 型定義（計算入力 `CalcInputs`、初期値、日付文字列化）
-- `src/domain/logic.ts`: 純粋関数（日付解析 `parseDate`、年齢計算 `calcAge`、生後10,000日目 `tenThousandDaysDate`、曜日 `weekdayOf` / `birthWeekday`、干支 `chineseZodiac`、星座 `zodiacSign`、表示整形、コピー用テキスト整形 `formatResultText`）
+- `src/domain/logic.ts`: 純粋関数（日付解析 `parseDate`、年齢計算 `calcAge`（次の節目までの日数を含む）、生後10,000日目 `tenThousandDaysDate`、曜日 `weekdayOf` / `birthWeekday`、干支 `chineseZodiac`、星座 `zodiacSign`、表示整形、コピー用テキスト整形 `formatResultText`）
 - `src/domain/storage.ts`: localStorage への入力の保存・読み込み
 - `src/components/ResultCard.tsx`: 計算結果の表示部品（ラベルと値の行。`copyable` のとき全行コピーボタン付き）
 - テストは対象モジュールの隣に同居させる
