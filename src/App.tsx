@@ -23,6 +23,12 @@ import {
 import { loadInputs, saveInputs } from './domain/storage';
 import { defaultInputs, toDateString, type CalcInputs } from './domain/types';
 
+function formatDaysUntilSixtiethBirthday(days: number): string {
+  if (days > 0) return `あと${formatNumber(days)}日`;
+  if (days === 0) return '本日';
+  return `${formatNumber(-days)}日前に到達`;
+}
+
 export default function App() {
   const [inputs, setInputs] = useState<CalcInputs>(() => loadInputs());
 
@@ -144,6 +150,16 @@ export default function App() {
                   {
                     label: '次の誕生日まで',
                     value: result ? `あと${formatNumber(result.daysUntilNextBirthday)}日` : '—',
+                  },
+                  {
+                    label: '還暦（60歳の誕生日）',
+                    value: result ? result.sixtiethBirthday : '—',
+                  },
+                  {
+                    label: '還暦まで',
+                    value: result
+                      ? formatDaysUntilSixtiethBirthday(result.daysUntilSixtiethBirthday)
+                      : '—',
                   },
                 ]}
               />

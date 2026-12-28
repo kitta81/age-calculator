@@ -40,6 +40,8 @@ describe('calcAge', () => {
       daysUntilNextBirthday: 0,
       nextMilestoneDays: 10000,
       daysUntilNextMilestone: 503,
+      sixtiethBirthday: '2060-01-01',
+      daysUntilSixtiethBirthday: 12418,
     });
   });
 
@@ -221,5 +223,24 @@ describe('次の節目（1000日単位）', () => {
     const born = calcAge('2026-12-26', '2026-12-26');
     expect(born?.nextMilestoneDays).toBe(1000);
     expect(born?.daysUntilNextMilestone).toBe(1000);
+  });
+});
+
+describe('還暦までの日数', () => {
+  it('60歳の誕生日と基準日からの日数を返す', () => {
+    const result = calcAge('2000-06-15', '2026-12-26');
+    expect(result?.sixtiethBirthday).toBe('2060-06-15');
+    expect(result?.daysUntilSixtiethBirthday).toBe(12225);
+  });
+
+  it('還暦当日は0日、還暦後は負の日数になる', () => {
+    expect(calcAge('1966-12-29', '2026-12-29')?.daysUntilSixtiethBirthday).toBe(0);
+    expect(calcAge('1966-12-28', '2026-12-29')?.daysUntilSixtiethBirthday).toBe(-1);
+  });
+
+  it('うるう日生まれで60年後が平年なら3月1日を還暦とする', () => {
+    // 2040-02-29生まれは60年後の2100年が平年（100で割り切れ400で割り切れない）のため3月1日
+    expect(calcAge('2040-02-29', '2040-03-01')?.sixtiethBirthday).toBe('2100-03-01');
+    expect(calcAge('2000-02-29', '2026-01-01')?.sixtiethBirthday).toBe('2060-02-29');
   });
 });

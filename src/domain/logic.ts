@@ -29,6 +29,10 @@ export interface AgeResult {
   nextMilestoneDays: number;
   /** 次の節目までの日数（節目当日は0） */
   daysUntilNextMilestone: number;
+  /** 還暦（60歳の誕生日、YYYY-MM-DD）。うるう日生まれで平年なら3月1日 */
+  sixtiethBirthday: string;
+  /** 還暦までの日数（当日は0、還暦後は負） */
+  daysUntilSixtiethBirthday: number;
 }
 
 interface Ymd {
@@ -110,6 +114,7 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
   }
   const days = diffDays(anchor, target);
 
+  const sixtiethBirthdayDate = birthdayInYear(birth, birth.y + 60);
   const nextBirthdayDate =
     diffDays(target, thisYearBirthday) >= 0
       ? thisYearBirthday
@@ -132,6 +137,8 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
       totalDays > 0 && totalDays % 1000 === 0
         ? 0
         : (Math.floor(totalDays / 1000) + 1) * 1000 - totalDays,
+    sixtiethBirthday: formatYmd(sixtiethBirthdayDate),
+    daysUntilSixtiethBirthday: diffDays(target, sixtiethBirthdayDate),
   };
 }
 

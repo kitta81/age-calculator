@@ -38,6 +38,32 @@ describe('App', () => {
     expect(result).toHaveTextContent('辰年');
     expect(result).toHaveTextContent('星座');
     expect(result).toHaveTextContent('双子座');
+    expect(result).toHaveTextContent('還暦（60歳の誕生日）');
+    expect(result).toHaveTextContent('2060-06-15');
+    expect(result).toHaveTextContent('還暦まで');
+    expect(result).toHaveTextContent('あと12,225日');
+  });
+
+  it('還暦当日と還暦後は表示が切り替わる', () => {
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({
+        version: 1,
+        inputs: { birthDate: '1966-12-29', targetDate: '2026-12-29' },
+      }),
+    );
+    const first = render(<App />);
+    expect(screen.getByLabelText('年齢計算の結果')).toHaveTextContent('本日');
+    first.unmount();
+    localStorage.setItem(
+      INPUTS_KEY,
+      JSON.stringify({
+        version: 1,
+        inputs: { birthDate: '1966-12-28', targetDate: '2026-12-29' },
+      }),
+    );
+    render(<App />);
+    expect(screen.getByLabelText('年齢計算の結果')).toHaveTextContent('1日前に到達');
   });
 
   it('入力を変えると結果が更新され、入力が保存される', async () => {
