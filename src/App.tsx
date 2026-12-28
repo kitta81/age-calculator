@@ -145,6 +145,20 @@ export default function App() {
                     label: '次の誕生日まで',
                     value: result ? `あと${formatNumber(result.daysUntilNextBirthday)}日` : '—',
                   },
+                  {
+                    label: '還暦（60歳の誕生日）',
+                    value: result ? result.sixtiethBirthday : '—',
+                  },
+                  {
+                    label: '還暦まで',
+                    value: result
+                      ? result.daysUntilSixtiethBirthday > 0
+                        ? `あと${formatNumber(result.daysUntilSixtiethBirthday)}日`
+                        : result.daysUntilSixtiethBirthday === 0
+                          ? '本日'
+                          : `${formatNumber(-result.daysUntilSixtiethBirthday)}日前に到達`
+                      : '—',
+                  },
                 ]}
               />
               <Text c="dimmed" size="sm">
