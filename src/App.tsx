@@ -11,7 +11,7 @@ import {
 } from '@mantine/core';
 import { useEffect, useState } from 'react';
 import { ResultCard } from './components/ResultCard';
-import { birthWeekday, calcAge, chineseZodiac, formatNumber } from './domain/logic';
+import { birthWeekday, calcAge, chineseZodiac, formatNumber, zodiacSign } from './domain/logic';
 import { loadInputs, saveInputs } from './domain/storage';
 import { defaultInputs, toDateString, type CalcInputs } from './domain/types';
 
@@ -108,6 +108,10 @@ export default function App() {
                   {
                     label: '干支',
                     value: result ? (chineseZodiac(inputs.birthDate) ?? '—') : '—',
+                  },
+                  {
+                    label: '星座',
+                    value: result ? (zodiacSign(inputs.birthDate) ?? '—') : '—',
                   },
                   {
                     label: '次の誕生日まで',
