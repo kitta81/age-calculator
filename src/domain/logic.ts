@@ -128,6 +128,33 @@ export function birthWeekday(birthDate: string): string | null {
   return WEEKDAYS[date.getUTCDay()];
 }
 
+// 各星座の開始日（月, 日, 名前）。山羊座は12月22日から翌年1月19日まで。
+const ZODIAC_SIGNS: [number, number, string][] = [
+  [1, 20, '水瓶座'],
+  [2, 19, '魚座'],
+  [3, 21, '牡羊座'],
+  [4, 20, '牡牛座'],
+  [5, 21, '双子座'],
+  [6, 22, '蟹座'],
+  [7, 23, '獅子座'],
+  [8, 23, '乙女座'],
+  [9, 23, '天秤座'],
+  [10, 24, '蠍座'],
+  [11, 23, '射手座'],
+  [12, 22, '山羊座'],
+];
+
+/** 生月日から星座（12星座）を返す。不正な日付なら null。境界日は一般的な日付を使う。 */
+export function zodiacSign(birthDate: string): string | null {
+  const birth = parseDate(birthDate);
+  if (!birth) return null;
+  let sign = '山羊座';
+  for (const [month, day, name] of ZODIAC_SIGNS) {
+    if (birth.m > month || (birth.m === month && birth.d >= day)) sign = name;
+  }
+  return sign;
+}
+
 const ZODIAC = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 
 /**

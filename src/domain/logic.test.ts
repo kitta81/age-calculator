@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { birthWeekday, calcAge, chineseZodiac, formatNumber, formatResultText, parseDate } from './logic';
+import {
+  birthWeekday,
+  calcAge,
+  chineseZodiac,
+  formatNumber,
+  formatResultText,
+  parseDate,
+  zodiacSign,
+} from './logic';
 
 describe('parseDate', () => {
   it('実在する日付を解析する', () => {
@@ -118,5 +126,34 @@ describe('chineseZodiac', () => {
   it('不正な日付は null', () => {
     expect(chineseZodiac('2023-02-29')).toBeNull();
     expect(chineseZodiac('')).toBeNull();
+  });
+});
+
+describe('zodiacSign', () => {
+  it('生月日から12星座を返す', () => {
+    expect(zodiacSign('2000-01-01')).toBe('山羊座');
+    expect(zodiacSign('2000-02-01')).toBe('水瓶座');
+    expect(zodiacSign('2000-02-29')).toBe('魚座');
+    expect(zodiacSign('2000-04-01')).toBe('牡羊座');
+    expect(zodiacSign('2000-05-01')).toBe('牡牛座');
+    expect(zodiacSign('2000-06-15')).toBe('双子座');
+    expect(zodiacSign('2000-07-01')).toBe('蟹座');
+    expect(zodiacSign('2000-08-01')).toBe('獅子座');
+    expect(zodiacSign('2000-09-01')).toBe('乙女座');
+    expect(zodiacSign('2000-10-01')).toBe('天秤座');
+    expect(zodiacSign('2000-11-01')).toBe('蠍座');
+    expect(zodiacSign('2000-12-01')).toBe('射手座');
+  });
+  it('境界日で星座が切り替わる', () => {
+    expect(zodiacSign('2000-01-19')).toBe('山羊座');
+    expect(zodiacSign('2000-01-20')).toBe('水瓶座');
+    expect(zodiacSign('2000-03-20')).toBe('魚座');
+    expect(zodiacSign('2000-03-21')).toBe('牡羊座');
+    expect(zodiacSign('2000-12-21')).toBe('射手座');
+    expect(zodiacSign('2000-12-22')).toBe('山羊座');
+  });
+  it('不正な日付は null', () => {
+    expect(zodiacSign('2023-02-29')).toBeNull();
+    expect(zodiacSign('')).toBeNull();
   });
 });

@@ -28,6 +28,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('木曜日');
     expect(result).toHaveTextContent('干支');
     expect(result).toHaveTextContent('辰年');
+    expect(result).toHaveTextContent('星座');
+    expect(result).toHaveTextContent('双子座');
   });
 
   it('入力を変えると結果が更新され、入力が保存される', async () => {
