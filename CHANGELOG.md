@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/kitta81/age-calculator/compare/age-calculator-v0.4.0...age-calculator-v0.5.0) (2026-12-28)
+
+
+### 新機能
+
+* 次の節目（1000日単位）までの日数を表示する ([#21](https://github.com/kitta81/age-calculator/issues/21)) ([e48003d](https://github.com/kitta81/age-calculator/commit/e48003d2e2dc40470f632b01f35c48b71e698d46))
+
 ## [0.4.0](https://github.com/kitta81/age-calculator/compare/age-calculator-v0.3.0...age-calculator-v0.4.0) (2026-12-28)
 
 
