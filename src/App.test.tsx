@@ -28,6 +28,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('2027-11-01');
     expect(result).toHaveTextContent('2027-06-15');
     expect(result).toHaveTextContent('あと171日');
+    expect(result).toHaveTextContent('次の節目');
+    expect(result).toHaveTextContent('あと310日');
     expect(result).toHaveTextContent('次の誕生日の曜日');
     expect(result).toHaveTextContent('火曜日');
     expect(result).toHaveTextContent('生年月日の曜日');

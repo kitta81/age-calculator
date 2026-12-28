@@ -21,6 +21,14 @@ export interface AgeResult {
   nextBirthday: string;
   /** 次の誕生日までの日数（誕生日当日は0） */
   daysUntilNextBirthday: number;
+  /**
+   * 次の節目となる経過日数（1,000日単位）。
+   * 基準日が節目当日（経過日数が正の1,000の倍数）ならその値。
+   * 生まれた当日（経過0日）は節目とせず1,000。
+   */
+  nextMilestoneDays: number;
+  /** 次の節目までの日数（節目当日は0） */
+  daysUntilNextMilestone: number;
 }
 
 interface Ymd {
@@ -116,6 +124,14 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
     totalMonths: years * 12 + months,
     nextBirthday: formatYmd(nextBirthdayDate),
     daysUntilNextBirthday: diffDays(target, nextBirthdayDate),
+    nextMilestoneDays:
+      totalDays > 0 && totalDays % 1000 === 0
+        ? totalDays
+        : (Math.floor(totalDays / 1000) + 1) * 1000,
+    daysUntilNextMilestone:
+      totalDays > 0 && totalDays % 1000 === 0
+        ? 0
+        : (Math.floor(totalDays / 1000) + 1) * 1000 - totalDays,
   };
 }
 

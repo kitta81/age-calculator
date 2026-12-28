@@ -38,6 +38,8 @@ describe('calcAge', () => {
       totalMonths: 312,
       nextBirthday: '2026-01-01',
       daysUntilNextBirthday: 0,
+      nextMilestoneDays: 10000,
+      daysUntilNextMilestone: 503,
     });
   });
 
@@ -194,5 +196,30 @@ describe('tenThousandDaysDate', () => {
   it('不正な日付は null', () => {
     expect(tenThousandDaysDate('2023-02-29')).toBeNull();
     expect(tenThousandDaysDate('')).toBeNull();
+  });
+});
+
+describe('次の節目（1000日単位）', () => {
+  it('経過日数から次の1,000日単位の節目までの日数を返す', () => {
+    const result = calcAge('2000-06-15', '2026-12-26');
+    expect(result?.totalDays).toBe(9690);
+    expect(result?.nextMilestoneDays).toBe(10000);
+    expect(result?.daysUntilNextMilestone).toBe(310);
+  });
+
+  it('節目当日はその節目まであと0日', () => {
+    // 2000-01-01 の1,000日後は2002-09-27
+    const result = calcAge('2000-01-01', '2002-09-27');
+    expect(result?.totalDays).toBe(1000);
+    expect(result?.nextMilestoneDays).toBe(1000);
+    expect(result?.daysUntilNextMilestone).toBe(0);
+  });
+
+  it('節目の翌日は次の節目まで999日、生まれた当日は生後1,000日目まで1,000日', () => {
+    expect(calcAge('2000-01-01', '2002-09-28')?.nextMilestoneDays).toBe(2000);
+    expect(calcAge('2000-01-01', '2002-09-28')?.daysUntilNextMilestone).toBe(999);
+    const born = calcAge('2026-12-26', '2026-12-26');
+    expect(born?.nextMilestoneDays).toBe(1000);
+    expect(born?.daysUntilNextMilestone).toBe(1000);
   });
 });
