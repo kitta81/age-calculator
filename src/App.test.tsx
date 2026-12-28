@@ -24,6 +24,8 @@ describe('App', () => {
     expect(result).toHaveTextContent('26歳6か月11日');
     expect(result).toHaveTextContent('総月数');
     expect(result).toHaveTextContent('318か月');
+    expect(result).toHaveTextContent('生後10,000日目');
+    expect(result).toHaveTextContent('2027-11-01');
     expect(result).toHaveTextContent('2027-06-15');
     expect(result).toHaveTextContent('あと171日');
     expect(result).toHaveTextContent('次の誕生日の曜日');
