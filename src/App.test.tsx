@@ -22,6 +22,8 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '年齢・日数計算ツール' })).toBeInTheDocument();
     const result = screen.getByLabelText('年齢計算の結果');
     expect(result).toHaveTextContent('26歳6か月11日');
+    expect(result).toHaveTextContent('総月数');
+    expect(result).toHaveTextContent('318か月');
     expect(result).toHaveTextContent('2027-06-15');
     expect(result).toHaveTextContent('あと171日');
     expect(result).toHaveTextContent('次の誕生日の曜日');

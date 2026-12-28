@@ -15,6 +15,8 @@ export interface AgeResult {
   totalDays: number;
   /** 経過週数（totalDays を7で割った切り捨て） */
   totalWeeks: number;
+  /** 総月数（満年齢の年×12＋月） */
+  totalMonths: number;
   /** 次の誕生日（YYYY-MM-DD）。基準日が誕生日ならその日 */
   nextBirthday: string;
   /** 次の誕生日までの日数（誕生日当日は0） */
@@ -111,6 +113,7 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
     days,
     totalDays,
     totalWeeks: Math.floor(totalDays / 7),
+    totalMonths: years * 12 + months,
     nextBirthday: formatYmd(nextBirthdayDate),
     daysUntilNextBirthday: diffDays(target, nextBirthdayDate),
   };

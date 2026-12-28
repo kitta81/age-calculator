@@ -105,6 +105,10 @@ export default function App() {
                     value: result ? `${formatNumber(result.totalWeeks)}週` : '—',
                   },
                   {
+                    label: '総月数',
+                    value: result ? `${formatNumber(result.totalMonths)}か月` : '—',
+                  },
+                  {
                     label: '次の誕生日',
                     value: result ? result.nextBirthday : '—',
                   },
