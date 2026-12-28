@@ -16,6 +16,7 @@ import {
   calcAge,
   chineseZodiac,
   formatNumber,
+  tenThousandDaysDate,
   weekdayOf,
   zodiacSign,
 } from './domain/logic';
@@ -127,6 +128,10 @@ export default function App() {
                   {
                     label: '星座',
                     value: result ? (zodiacSign(inputs.birthDate) ?? '—') : '—',
+                  },
+                  {
+                    label: '生後10,000日目',
+                    value: result ? (tenThousandDaysDate(inputs.birthDate) ?? '—') : '—',
                   },
                   {
                     label: '次の誕生日まで',

@@ -6,6 +6,7 @@ import {
   formatNumber,
   formatResultText,
   parseDate,
+  tenThousandDaysDate,
   weekdayOf,
   zodiacSign,
 } from './logic';
@@ -178,5 +179,20 @@ describe('zodiacSign', () => {
   it('不正な日付は null', () => {
     expect(zodiacSign('2023-02-29')).toBeNull();
     expect(zodiacSign('')).toBeNull();
+  });
+});
+
+describe('tenThousandDaysDate', () => {
+  it('経過日数が10,000日になる日付を返す', () => {
+    expect(tenThousandDaysDate('2000-01-01')).toBe('2027-05-19');
+    expect(tenThousandDaysDate('2000-06-15')).toBe('2027-11-01');
+    expect(tenThousandDaysDate('0050-01-01')).toBe('0077-05-19');
+  });
+  it('うるう日生まれでも暦日加算が正しい', () => {
+    expect(tenThousandDaysDate('2000-02-29')).toBe('2027-07-17');
+  });
+  it('不正な日付は null', () => {
+    expect(tenThousandDaysDate('2023-02-29')).toBeNull();
+    expect(tenThousandDaysDate('')).toBeNull();
   });
 });
