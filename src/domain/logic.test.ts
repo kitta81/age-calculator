@@ -6,6 +6,7 @@ import {
   formatNumber,
   formatResultText,
   parseDate,
+  weekdayOf,
   zodiacSign,
 } from './logic';
 
@@ -113,6 +114,19 @@ describe('birthWeekday', () => {
   it('不正な日付は null', () => {
     expect(birthWeekday('2023-02-29')).toBeNull();
     expect(birthWeekday('')).toBeNull();
+  });
+});
+
+describe('weekdayOf', () => {
+  it('日付の曜日を日本語で返す（次の誕生日の曜日表示に使う）', () => {
+    expect(weekdayOf('2027-01-01')).toBe('金曜日');
+    expect(weekdayOf('2027-06-15')).toBe('火曜日');
+    // うるう日生まれの平年の誕生日（3月1日）の曜日
+    expect(weekdayOf(calcAge('2000-02-29', '2023-02-28')?.nextBirthday ?? '')).toBe('水曜日');
+  });
+  it('不正な日付は null', () => {
+    expect(weekdayOf('2023-02-29')).toBeNull();
+    expect(weekdayOf('')).toBeNull();
   });
 });
 
