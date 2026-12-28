@@ -118,14 +118,19 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
 
 const WEEKDAYS = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
 
-/** 生年月日の曜日（日本語）。不正な日付なら null。UTC 暦日で判定する。 */
-export function birthWeekday(birthDate: string): string | null {
-  const birth = parseDate(birthDate);
-  if (!birth) return null;
+/** 日付の曜日（日本語）。不正な日付なら null。UTC 暦日で判定する。 */
+export function weekdayOf(dateString: string): string | null {
+  const parsed = parseDate(dateString);
+  if (!parsed) return null;
   const date = new Date(0);
-  date.setUTCFullYear(birth.y, birth.m - 1, birth.d);
+  date.setUTCFullYear(parsed.y, parsed.m - 1, parsed.d);
   date.setUTCHours(0, 0, 0, 0);
   return WEEKDAYS[date.getUTCDay()];
+}
+
+/** 生年月日の曜日（日本語）。不正な日付なら null。 */
+export function birthWeekday(birthDate: string): string | null {
+  return weekdayOf(birthDate);
 }
 
 // 各星座の開始日（月, 日, 名前）。山羊座は12月22日から翌年1月19日まで。
