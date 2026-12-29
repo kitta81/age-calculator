@@ -42,6 +42,10 @@ describe('App', () => {
     expect(result).toHaveTextContent('2060-06-15');
     expect(result).toHaveTextContent('還暦まで');
     expect(result).toHaveTextContent('あと12,225日');
+    expect(result).toHaveTextContent('100歳の誕生日');
+    expect(result).toHaveTextContent('2100-06-15');
+    expect(result).toHaveTextContent('100歳まで');
+    expect(result).toHaveTextContent('あと26,834日');
   });
 
   it('還暦当日と還暦後は表示が切り替わる', () => {

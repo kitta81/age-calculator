@@ -42,6 +42,8 @@ describe('calcAge', () => {
       daysUntilNextMilestone: 503,
       sixtiethBirthday: '2060-01-01',
       daysUntilSixtiethBirthday: 12418,
+      hundredthBirthday: '2100-01-01',
+      daysUntilHundredthBirthday: 27028,
     });
   });
 
@@ -242,5 +244,24 @@ describe('還暦までの日数', () => {
     // 2040-02-29生まれは60年後の2100年が平年（100で割り切れ400で割り切れない）のため3月1日
     expect(calcAge('2040-02-29', '2040-03-01')?.sixtiethBirthday).toBe('2100-03-01');
     expect(calcAge('2000-02-29', '2026-01-01')?.sixtiethBirthday).toBe('2060-02-29');
+  });
+});
+
+describe('100歳までの日数', () => {
+  it('100歳の誕生日と基準日からの日数を返す', () => {
+    const result = calcAge('2000-06-15', '2026-12-26');
+    expect(result?.hundredthBirthday).toBe('2100-06-15');
+    expect(result?.daysUntilHundredthBirthday).toBe(26834);
+  });
+
+  it('100歳当日は0日、100歳後は負の日数になる', () => {
+    expect(calcAge('1926-12-29', '2026-12-29')?.daysUntilHundredthBirthday).toBe(0);
+    expect(calcAge('1926-12-28', '2026-12-29')?.daysUntilHundredthBirthday).toBe(-1);
+  });
+
+  it('うるう日生まれで100年後が平年なら3月1日を100歳の誕生日とする', () => {
+    // 2000-02-29生まれは100年後の2100年が平年のため3月1日
+    expect(calcAge('2000-02-29', '2026-01-01')?.hundredthBirthday).toBe('2100-03-01');
+    expect(calcAge('2024-02-29', '2026-01-01')?.hundredthBirthday).toBe('2124-02-29');
   });
 });

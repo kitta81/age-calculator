@@ -33,6 +33,10 @@ export interface AgeResult {
   sixtiethBirthday: string;
   /** 還暦までの日数（当日は0、還暦後は負） */
   daysUntilSixtiethBirthday: number;
+  /** 100歳の誕生日（YYYY-MM-DD）。うるう日生まれで平年なら3月1日 */
+  hundredthBirthday: string;
+  /** 100歳までの日数（当日は0、100歳後は負） */
+  daysUntilHundredthBirthday: number;
 }
 
 interface Ymd {
@@ -115,6 +119,7 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
   const days = diffDays(anchor, target);
 
   const sixtiethBirthdayDate = birthdayInYear(birth, birth.y + 60);
+  const hundredthBirthdayDate = birthdayInYear(birth, birth.y + 100);
   const nextBirthdayDate =
     diffDays(target, thisYearBirthday) >= 0
       ? thisYearBirthday
@@ -139,6 +144,8 @@ export function calcAge(birthDate: string, targetDate: string): AgeResult | null
         : (Math.floor(totalDays / 1000) + 1) * 1000 - totalDays,
     sixtiethBirthday: formatYmd(sixtiethBirthdayDate),
     daysUntilSixtiethBirthday: diffDays(target, sixtiethBirthdayDate),
+    hundredthBirthday: formatYmd(hundredthBirthdayDate),
+    daysUntilHundredthBirthday: diffDays(target, hundredthBirthdayDate),
   };
 }
 
