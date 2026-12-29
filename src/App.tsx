@@ -23,7 +23,7 @@ import {
 import { loadInputs, saveInputs } from './domain/storage';
 import { defaultInputs, toDateString, type CalcInputs } from './domain/types';
 
-function formatDaysUntilSixtiethBirthday(days: number): string {
+function formatDaysUntilBirthday(days: number): string {
   if (days > 0) return `あと${formatNumber(days)}日`;
   if (days === 0) return '本日';
   return `${formatNumber(-days)}日前に到達`;
@@ -157,8 +157,16 @@ export default function App() {
                   },
                   {
                     label: '還暦まで',
+                    value: result ? formatDaysUntilBirthday(result.daysUntilSixtiethBirthday) : '—',
+                  },
+                  {
+                    label: '100歳の誕生日',
+                    value: result ? result.hundredthBirthday : '—',
+                  },
+                  {
+                    label: '100歳まで',
                     value: result
-                      ? formatDaysUntilSixtiethBirthday(result.daysUntilSixtiethBirthday)
+                      ? formatDaysUntilBirthday(result.daysUntilHundredthBirthday)
                       : '—',
                   },
                 ]}
