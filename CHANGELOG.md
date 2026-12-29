@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/kitta81/age-calculator/compare/age-calculator-v0.6.0...age-calculator-v0.7.0) (2026-12-29)
+
+
+### 新機能
+
+* 100歳までの日数表示を追加する ([#27](https://github.com/kitta81/age-calculator/issues/27)) ([1fdf469](https://github.com/kitta81/age-calculator/commit/1fdf4691e50e67eb7c60050a82fd78958c0a44a4))
+
 ## [0.6.0](https://github.com/kitta81/age-calculator/compare/age-calculator-v0.5.0...age-calculator-v0.6.0) (2026-12-28)
 
 
